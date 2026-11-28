@@ -68,6 +68,7 @@ export interface ResolutionResult {
 }
 
 const KNOWN_TOKENS = new Set(["KVNC", "KUNA", "INK", "COPPER", "PAPER"]);
+// "KUNA" is kept as a legacy alias; all user-visible text uses "KVNC"
 
 export interface ResolveOptions {
   source?: string;

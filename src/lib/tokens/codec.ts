@@ -1,7 +1,7 @@
 /**
  * KVP-102 token state decoder (web).
  *
- * Token balances are **not** native KUNA and the node has no `token_balance`
+ * Token balances are **not** native KVNC and the node has no `token_balance`
  * view RPC, so the only read path is the contract's own singleton storage slot,
  * fetched with `kovanica_getStorageAt` and decoded here.
  *
