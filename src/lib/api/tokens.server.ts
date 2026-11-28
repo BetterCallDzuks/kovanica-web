@@ -293,7 +293,7 @@ async function readLpShares(contractAddress: string, holderHex: string): Promise
 }
 
 /**
- * Every token contract that has an initialized AMM pool, largest KUNA reserve
+ * Every token contract that has an initialized AMM pool, largest KVNC reserve
  * first.
  *
  * Pools are not indexed: a token is a pool iff its `kvnc/v1/pool` slot decodes,

@@ -2,7 +2,7 @@
  * KVP-102 AMM pool decoder (web).
  *
  * A token contract may expose a constant-product pool between its own token
- * balance and the native KUNA balance it holds. The pool is **contract state**,
+ * balance and the native KVNC balance it holds. The pool is **contract state**,
  * not an RPC view: it lives in the same storage namespace as the token, under
  * the raw key `kvnc/v1/pool`, which the host stores at `blake3(raw_key)`.
  *
@@ -60,7 +60,7 @@ export const MAX_FEE_BPS = 1_000;
 export const POOL_BYTES = 51;
 
 export type PoolState = {
-  /** Native KUNA atoms held by the contract. */
+  /** Native KVNC atoms held by the contract. */
   kunaReserve: bigint;
   /** Token base units held by the contract (mirrors its token balance). */
   tokenReserve: bigint;
@@ -86,7 +86,7 @@ export type ApiPool = {
   /** Pool or token owner switch — either one stops swaps. */
   paused: boolean;
   fee_bps: number;
-  /** Native KUNA atoms backing the pool, decimal string. */
+  /** Native KVNC atoms backing the pool, decimal string. */
   kuna_reserve: string;
   /** Token base units held by the contract, decimal string. */
   token_reserve: string;
@@ -94,7 +94,7 @@ export type ApiPool = {
   lp_total: string;
   /** Caller's LP share balance when `?address=` was supplied, decimal string or `null`. */
   lp_balance?: string | null;
-  /** KUNA atoms per whole token at the current reserve ratio, or `null`. */
+  /** KVNC atoms per whole token at the current reserve ratio, or `null`. */
   price_kuna: number | null;
 };
 
