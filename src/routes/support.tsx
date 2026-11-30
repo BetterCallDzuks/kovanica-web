@@ -41,17 +41,50 @@ function readPublicEnv(key: string): string | undefined {
 }
 
 function getConfiguredDonationChannels(): DonationChannel[] {
-  const specs: Array<{ id: string; symbol: string; network: string; envKey: string }> = [
-    { id: "btc", symbol: "BTC", network: "Bitcoin (SegWit / Taproot)", envKey: "VITE_DONATION_BTC" },
-    { id: "eth", symbol: "ETH / USDC", network: "Ethereum & EVM L2s", envKey: "VITE_DONATION_ETH" },
-    { id: "sol", symbol: "SOL", network: "Solana", envKey: "VITE_DONATION_SOL" },
+  // Official public receive-only addresses. They are safe to ship in the bundle;
+  // each VITE_DONATION_* env var can override its default at build time.
+  const specs: Array<{
+    id: string;
+    symbol: string;
+    network: string;
+    envKey: string;
+    defaultAddress?: string;
+  }> = [
+    {
+      id: "btc",
+      symbol: "BTC",
+      network: "Bitcoin (SegWit / Taproot)",
+      envKey: "VITE_DONATION_BTC",
+      defaultAddress: "bc1qjgqfpnpyyy7lqq46su7asuvtjpulyyxpxqy2c7",
+    },
+    {
+      id: "eth",
+      symbol: "ETH / BNB",
+      network: "Ethereum, BNB Chain & EVM L2s",
+      envKey: "VITE_DONATION_ETH",
+      defaultAddress: "0x7398d83B6b8a25743c4CF6860C3ebE4055c6B0AA",
+    },
+    {
+      id: "sol",
+      symbol: "SOL",
+      network: "Solana",
+      envKey: "VITE_DONATION_SOL",
+      defaultAddress: "BsYwXMgA3PVZRMCM64GNRu9zw7JjePGKfdiiWz4fxuzq",
+    },
+    {
+      id: "gram",
+      symbol: "GRAM",
+      network: "Gram (TON)",
+      envKey: "VITE_DONATION_GRAM",
+      defaultAddress: "UQB4eOdUeIhZFVD1yecC_UsjD78TiyTrUAxLlXovShsegBM4",
+    },
     { id: "xmr", symbol: "XMR", network: "Monero", envKey: "VITE_DONATION_XMR" },
     { id: "kvnc", symbol: "KVNC", network: "Kovanica (PRO-21)", envKey: "VITE_DONATION_KVNC" },
   ];
 
   const channels: DonationChannel[] = [];
   for (const spec of specs) {
-    const address = readPublicEnv(spec.envKey);
+    const address = readPublicEnv(spec.envKey) ?? spec.defaultAddress;
     if (address) {
       channels.push({
         id: spec.id,
@@ -285,7 +318,7 @@ function SupportPage() {
             </div>
           </div>
 
-          {/* On-chain crypto donation addresses (shown when configured via VITE_DONATION_*) */}
+          {/* On-chain crypto donation addresses (official defaults, overridable via VITE_DONATION_*) */}
           {donationChannels.length > 0 && (
             <div className="space-y-3 rounded-xl border border-border bg-surface p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
