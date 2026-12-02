@@ -23,10 +23,22 @@ import { isIP } from "node:net";
 /** Escape hatch for a deployment where the web app itself is public. */
 export const TRUST_PROXY_HEADERS_ENV = "KOVANICA_TRUST_PROXY_HEADERS";
 
+/**
+ * Opt-in gate for trusting `CF-Connecting-IP` (only enable when the origin
+ * firewall guarantees traffic can only arrive through Cloudflare).
+ */
+export const TRUST_CLOUDFLARE_HEADERS_ENV = "KOVANICA_TRUST_CLOUDFLARE_HEADERS";
+
 /** True unless `KOVANICA_TRUST_PROXY_HEADERS` explicitly disables it. */
 export function trustProxyHeaders(env: NodeJS.ProcessEnv = process.env): boolean {
   const raw = env[TRUST_PROXY_HEADERS_ENV]?.trim().toLowerCase();
   return raw !== "0" && raw !== "false" && raw !== "no";
+}
+
+/** False unless `KOVANICA_TRUST_CLOUDFLARE_HEADERS` explicitly enables it. */
+export function trustCloudflareHeaders(env: NodeJS.ProcessEnv = process.env): boolean {
+  const raw = env[TRUST_CLOUDFLARE_HEADERS_ENV]?.trim().toLowerCase();
+  return raw === "1" || raw === "true" || raw === "yes";
 }
 
 /** `null` unless `raw` is exactly an IPv4 or IPv6 literal (no ports, no lists). */
@@ -47,6 +59,11 @@ export function parseIpLiteral(raw: string | null | undefined): string | null {
  */
 export function clientIpFromHeaders(headers: Headers): string | null {
   if (!trustProxyHeaders()) return null;
+
+  if (trustCloudflareHeaders()) {
+    const cfIp = parseIpLiteral(headers.get("cf-connecting-ip"));
+    if (cfIp) return cfIp;
+  }
 
   const realIp = parseIpLiteral(headers.get("x-real-ip"));
   if (realIp) return realIp;

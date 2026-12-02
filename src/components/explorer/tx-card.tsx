@@ -19,6 +19,7 @@ import type { StealthAnnouncement } from "@/lib/protocol/stealth";
 import { buildStealthScanUrl, extractStealthBadgeInfo } from "@/lib/protocol/stealth-badge";
 import { normalizeReceiptTxHash } from "@/lib/contracts/dry-run";
 import { toCanonicalAddress } from "@/lib/wallet/address";
+import { isSafeHttpUrl } from "@/lib/safe-url";
 import {
   decodeContractCall,
   formatTimestampDisplay,
@@ -415,11 +416,11 @@ export function ExplorerTxCard({ tx, stealthAnnouncements }: TxCardProps) {
                             <li key={idx} className="text-fg text-[11px] flex items-center gap-1">
                               <span>•</span>
                               <span className="break-all">{ep}</span>
-                              {ep.startsWith("http") && (
+                              {isSafeHttpUrl(ep) && (
                                 <a
-                                  href={ep}
+                                  href={ep.trim()}
                                   target="_blank"
-                                  rel="noreferrer"
+                                  rel="noopener noreferrer"
                                   className="text-subtle hover:text-gold"
                                 >
                                   <ExternalLink className="size-2.5" />
@@ -505,11 +506,11 @@ export function ExplorerTxCard({ tx, stealthAnnouncements }: TxCardProps) {
                       <div className="flex items-center gap-1 break-all text-fg text-[11px]">
                         <span>{decoded.params.tokenUri}</span>
                         <CopyButton text={decoded.params.tokenUri} label="Token URI" />
-                        {decoded.params.tokenUri.startsWith("http") && (
+                        {isSafeHttpUrl(decoded.params.tokenUri) && (
                           <a
-                            href={decoded.params.tokenUri}
+                            href={decoded.params.tokenUri.trim()}
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
                             className="text-subtle hover:text-gold"
                           >
                             <ExternalLink className="size-2.5" />

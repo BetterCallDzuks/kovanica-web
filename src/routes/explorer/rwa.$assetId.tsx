@@ -3,6 +3,7 @@ import { AlertCircle, ArrowLeft, Copy, ExternalLink, Landmark, Tag } from "lucid
 import { loadDetail } from "@/lib/api/detail-lookup";
 import { shortId } from "@/lib/ledger/hash";
 import { hexToKvnc } from "@/lib/wallet/address";
+import { resolveSafeOnchainHref } from "@/lib/safe-url";
 import { Shell } from "@/components/layout/shell";
 import { RouteError } from "@/components/layout/route-error";
 import { Button } from "@/components/ui/button";
@@ -184,39 +185,61 @@ function RwaDetailPage() {
             </div>
           )}
 
-          {rwa.legal_uri && (
-            <div className="rounded-xl border border-border bg-surface p-4">
-              <p className="text-[10px] tracking-wide text-subtle uppercase">Legal URI</p>
-              <div className="mt-1 flex items-center gap-2">
-                <a
-                  href={rwa.legal_uri.replace("ipfs://", "https://ipfs.io/ipfs/")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="break-all font-mono text-xs text-amber-400 hover:underline flex-1"
-                >
-                  {rwa.legal_uri}
-                </a>
-                <ExternalLink className="size-3.5" />
+          {rwa.legal_uri && (() => {
+            const safeLegalHref = resolveSafeOnchainHref(rwa.legal_uri);
+            return (
+              <div className="rounded-xl border border-border bg-surface p-4">
+                <p className="text-[10px] tracking-wide text-subtle uppercase">Legal URI</p>
+                <div className="mt-1 flex items-center gap-2">
+                  {safeLegalHref ? (
+                    <>
+                      <a
+                        href={safeLegalHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="break-all font-mono text-xs text-amber-400 hover:underline flex-1"
+                      >
+                        {rwa.legal_uri}
+                      </a>
+                      <ExternalLink className="size-3.5" />
+                    </>
+                  ) : (
+                    <span className="break-all font-mono text-xs text-fg flex-1">
+                      {rwa.legal_uri}
+                    </span>
+                  )}
+                </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
 
-          {rwa.custody_uri && (
-            <div className="rounded-xl border border-border bg-surface p-4">
-              <p className="text-[10px] tracking-wide text-subtle uppercase">Custody URI</p>
-              <div className="mt-1 flex items-center gap-2">
-                <a
-                  href={rwa.custody_uri.replace("ipfs://", "https://ipfs.io/ipfs/")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="break-all font-mono text-xs text-amber-400 hover:underline flex-1"
-                >
-                  {rwa.custody_uri}
-                </a>
-                <ExternalLink className="size-3.5" />
+          {rwa.custody_uri && (() => {
+            const safeCustodyHref = resolveSafeOnchainHref(rwa.custody_uri);
+            return (
+              <div className="rounded-xl border border-border bg-surface p-4">
+                <p className="text-[10px] tracking-wide text-subtle uppercase">Custody URI</p>
+                <div className="mt-1 flex items-center gap-2">
+                  {safeCustodyHref ? (
+                    <>
+                      <a
+                        href={safeCustodyHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="break-all font-mono text-xs text-amber-400 hover:underline flex-1"
+                      >
+                        {rwa.custody_uri}
+                      </a>
+                      <ExternalLink className="size-3.5" />
+                    </>
+                  ) : (
+                    <span className="break-all font-mono text-xs text-fg flex-1">
+                      {rwa.custody_uri}
+                    </span>
+                  )}
+                </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
 
           {rwa.total_supply && (
             <div className="rounded-xl border border-border bg-surface p-4">

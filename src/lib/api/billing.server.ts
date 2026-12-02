@@ -311,11 +311,61 @@ export function verifyStripeWebhookSignature(
   return { ok: false, error: "Invalid Stripe-Signature HMAC digest." };
 }
 
-function sanitizeRedirectUrl(raw: unknown, fallback: string): string {
+function isLocalHostname(hostname: string): boolean {
+  const lower = hostname.toLowerCase();
+  return lower === "localhost" || lower === "127.0.0.1" || lower === "[::1]";
+}
+
+function isTrustedKovanicaHost(hostname: string): boolean {
+  const lower = hostname.toLowerCase();
+  if (lower === "kovanica.online") return true;
+  return (
+    lower.endsWith(".kovanica.online") &&
+    lower.length > ".kovanica.online".length &&
+    !lower.startsWith(".")
+  );
+}
+
+/**
+ * Restricts checkout redirect targets to same-origin (`allowedOrigin`),
+ * trusted HTTPS Kovanica domains (`kovanica.online`, `*.kovanica.online`),
+ * or localhost/127.0.0.1 ONLY when `allowedOrigin` itself is local.
+ * Never redirects to arbitrary external `https:` domains.
+ */
+export function sanitizeRedirectUrl(
+  raw: unknown,
+  fallback: string,
+  allowedOrigin?: string,
+): string {
   if (typeof raw !== "string" || raw.trim().length === 0) return fallback;
+
+  let resolvedAllowedOrigin: string | null = null;
+  let allowLocal = false;
+  const originSource = allowedOrigin ?? fallback;
+  try {
+    const allowedParsed = new URL(originSource);
+    if (allowedParsed.protocol === "https:" || allowedParsed.protocol === "http:") {
+      resolvedAllowedOrigin = allowedParsed.origin;
+      allowLocal = isLocalHostname(allowedParsed.hostname);
+    }
+  } catch {
+    // Unparseable originSource -> fail closed to trusted Kovanica HTTPS hosts only.
+  }
+
   try {
     const parsed = new URL(raw.trim());
-    if (parsed.protocol === "https:" || parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1") {
+    if (parsed.username || parsed.password) return fallback;
+    const isHttps = parsed.protocol === "https:";
+    const isHttp = parsed.protocol === "http:";
+    if (!isHttps && !isHttp) return fallback;
+
+    if (resolvedAllowedOrigin && parsed.origin === resolvedAllowedOrigin) {
+      if (isHttps || allowLocal) return parsed.toString();
+    }
+    if (isHttps && isTrustedKovanicaHost(parsed.hostname)) {
+      return parsed.toString();
+    }
+    if (allowLocal && isLocalHostname(parsed.hostname)) {
       return parsed.toString();
     }
   } catch {
@@ -403,14 +453,16 @@ export async function handleBillingCheckout(
 
   if (effectiveMethod === "stripe") {
     const reqUrl = new URL(req.url);
-    const origin = `${reqUrl.protocol}//${reqUrl.host}`;
+    const origin = reqUrl.origin;
     const successUrl = sanitizeRedirectUrl(
       payload.successUrl,
       `${origin}/support?checkout=success&invoice=${invoiceId}`,
+      origin,
     );
     const cancelUrl = sanitizeRedirectUrl(
       payload.cancelUrl,
       `${origin}/support?checkout=cancelled&invoice=${invoiceId}`,
+      origin,
     );
 
     const form = new URLSearchParams();
@@ -591,7 +643,32 @@ export async function handleStripeWebhook(
   const eventType = event.type ?? "";
   const obj = event.data?.object ?? {};
 
-  if (eventType === "checkout.session.completed") {
+  if (
+    eventType === "checkout.session.completed" ||
+    eventType === "checkout.session.async_payment_succeeded"
+  ) {
+    const paymentStatus = typeof obj.payment_status === "string" ? obj.payment_status : "";
+    const isPaid =
+      eventType === "checkout.session.completed"
+        ? paymentStatus === "paid"
+        : paymentStatus === "" || paymentStatus === "paid";
+
+    if (!isPaid) {
+      return {
+        status: 200,
+        body: {
+          ok: true,
+          received: true,
+          handled: eventType,
+          event_type: eventType,
+          action: "payment_pending",
+          provisioned: false,
+          reason: "payment_pending",
+          payment_status: paymentStatus || null,
+        },
+      };
+    }
+
     const metadata = (obj.metadata as Record<string, unknown> | undefined) ?? {};
     const invoiceId =
       typeof metadata.invoice_id === "string"
@@ -658,7 +735,9 @@ export async function handleStripeWebhook(
       body: {
         ok: true,
         received: true,
+        handled: eventType,
         event_type: eventType,
+        provisioned: Boolean(apiKeyId),
         action: tier ? "provisioned_api_key" : "marked_paid",
         api_key_id: apiKeyId,
         api_key_prefix: apiKeyPrefix,
