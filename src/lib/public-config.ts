@@ -59,7 +59,7 @@ export const SEED_PEERS: string[] = parsePeerList(
   DEFAULT_SEED_PEERS,
 );
 
-/** Comma-joined form, as the node's `KOVANICA_PEERS` expects it. */
+/** Comma-joined form, as the node's `KOVANICA_DNS_SEEDS` expects it. */
 export const SEED_PEERS_CSV: string = SEED_PEERS.join(",");
 
 /** Primary seed (first entry). */

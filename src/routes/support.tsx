@@ -108,7 +108,7 @@ const FUNDING_ALLOCATIONS = [
     icon: Server,
     accent: "text-teal",
     title: "Public Infrastructure & Nodes",
-    desc: "24/7 operation of seed1, public JSON-RPC & WebSocket endpoints, BlockDAG Explorer, Stratum TLS mining pool, and the testnet faucet.",
+    desc: "24/7 operation of public seed nodes, JSON-RPC & WebSocket endpoints, BlockDAG Explorer, Stratum TLS mining pool, and the testnet faucet.",
   },
   {
     icon: Code2,

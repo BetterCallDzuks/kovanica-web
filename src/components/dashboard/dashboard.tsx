@@ -191,7 +191,7 @@ export function Dashboard() {
           </p>
           <h1 className="font-display text-3xl tracking-tight text-fg">Network dashboard</h1>
           <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">
-            Node stats for the selected source, read from seed1. Auto-refreshes;
+            Node stats for the selected source, read from the active testnet RPC. Auto-refreshes;
             height is polled every 2&nbsp;s.
           </p>
         </div>
@@ -280,7 +280,7 @@ export function Dashboard() {
             icon={Server}
             label="Peers"
             value={b ? String(b.peers.length) : "n/a"}
-            sub="reported by seed1"
+            sub="reported by active RPC"
           />
           <StatCard
             icon={Layers}

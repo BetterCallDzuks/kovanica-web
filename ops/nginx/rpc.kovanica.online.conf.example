@@ -41,7 +41,7 @@ limit_conn_zone $binary_remote_addr zone=kvnc_ws_conn:10m;
 
 # --- Mainnet Chain 1 L1 RPC upstream ------------------------------------------
 upstream kovanica_mainnet_rpc {
-    # Primary local Mainnet Chain 1 node on seed1
+    # Primary local Mainnet Chain 1 node
     server 127.0.0.1:8545 max_fails=3 fail_timeout=15s;
     # Optional warm standby / observer node:
     # server 127.0.0.1:8546 backup;
