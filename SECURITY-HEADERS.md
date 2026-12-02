@@ -12,8 +12,8 @@ The app sets these on every response, for every host role in `src/lib/host.ts`
 | `X-Frame-Options` | `DENY` |
 | `Permissions-Policy` | sensors, camera, mic, geolocation, payment, topics off; `usb` for self + Trezor Connect; `clipboard-write` for self |
 
-Only the live preview guest (`*.grok-sandbox.com`) may be framed, by Grok
-origins; it gets no `X-Frame-Options`. The dev server sends no CSP because
+Framing is unconditionally denied (`X-Frame-Options: DENY` and
+`frame-ancestors 'none'`) for every host. The dev server sends no CSP because
 Vite's HMR preamble is an inline script without a nonce.
 
 ## What the edge (nginx / Cloudflare) must do

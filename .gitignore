@@ -5,8 +5,6 @@ dist/
 .nitro/
 .tanstack/
 .vercel/
-.grok/*
-!.grok/app-env.json
 screenshots/
 artifacts/
 test-artifacts/

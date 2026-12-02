@@ -76,13 +76,25 @@ test("CSP allows the per-request nonce and wasm, never blanket unsafe-inline/uns
   assert.ok(directive(csp, "worker-src").includes("blob:"));
 });
 
-test("only the live-preview guest host is embeddable, and then without XFO", () => {
-  assert.equal(isEmbeddableHost("abc.grok-sandbox.com"), true);
-  assert.equal(isEmbeddableHost("playground.kovanica.online"), false);
-  const h = securityHeaders({ host: "abc.grok-sandbox.com", nonce: "x" });
-  assert.equal(h["X-Frame-Options"], undefined);
-  assert.ok(
-    directive(h["Content-Security-Policy"] ?? "", "frame-ancestors").includes("https://*.grok.com"),
+test("no host is embeddable — strict XFO DENY and frame-ancestors 'none' apply unconditionally", () => {
+  for (const host of [
+    "abc.grok-sandbox.com",
+    "grok-sandbox.com",
+    "playground.kovanica.online",
+    "localhost:8080",
+  ]) {
+    assert.equal(isEmbeddableHost(host), false, host);
+    const h = securityHeaders({ host, nonce: "x" });
+    assert.equal(h["X-Frame-Options"], "DENY", host);
+    assert.deepEqual(
+      directive(h["Content-Security-Policy"] ?? "", "frame-ancestors"),
+      ["'none'"],
+      host,
+    );
+  }
+  assert.deepEqual(
+    directive(buildCsp({ nonce: "x", embeddable: true }), "frame-ancestors"),
+    ["'none'"],
   );
 });
 

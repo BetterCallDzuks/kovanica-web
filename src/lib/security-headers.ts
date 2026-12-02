@@ -1,5 +1,3 @@
-import { isSandboxPreviewGuestHost } from "./preview-embedder-origin";
-
 /**
  * App-owned security headers, applied to every response by the request
  * middleware in `src/start.ts`, for every host role in `host.ts`.
@@ -30,14 +28,6 @@ const IPFS_CONNECT = [
 /** Trezor Connect runs in an iframe/popup served from connect.trezor.io. */
 const TREZOR_CONNECT = "https://connect.trezor.io";
 
-/** Origins allowed to frame the live preview (`*.grok-sandbox.com` guests only). */
-const PREVIEW_FRAME_ANCESTORS = [
-  "'self'",
-  "https://grok.com",
-  "https://*.grok.com",
-  "https://*.grok-sandbox.com",
-];
-
 export const HSTS_VALUE = "max-age=31536000; includeSubDomains";
 
 /**
@@ -59,10 +49,9 @@ export const PERMISSIONS_POLICY = [
   "clipboard-write=(self)",
 ].join(", ");
 
-/** Only the live preview guest is ever framed; production hosts never are. */
-export function isEmbeddableHost(host: string): boolean {
-  const h = (host || "").toLowerCase().split(":")[0] ?? "";
-  return isSandboxPreviewGuestHost(h);
+/** No host is embeddable; framing is unconditionally denied everywhere. */
+export function isEmbeddableHost(_host: string): boolean {
+  return false;
 }
 
 /** 16 random bytes, base64 — a fresh CSP nonce per request. */
@@ -73,8 +62,7 @@ export function createNonce(): string {
   return btoa(bin);
 }
 
-export function buildCsp(opts: { nonce: string; embeddable: boolean }): string {
-  const frameAncestors = opts.embeddable ? PREVIEW_FRAME_ANCESTORS.join(" ") : "'none'";
+export function buildCsp(opts: { nonce: string; embeddable?: boolean }): string {
   const directives: Array<[string, string[]]> = [
     ["default-src", ["'self'"]],
     // 'wasm-unsafe-eval' compiles vendor/kovanica-sdk-wasm; it does not allow eval().
@@ -100,7 +88,7 @@ export function buildCsp(opts: { nonce: string; embeddable: boolean }): string {
     ["object-src", ["'none'"]],
     ["base-uri", ["'self'"]],
     ["form-action", ["'self'"]],
-    ["frame-ancestors", [frameAncestors]],
+    ["frame-ancestors", ["'none'"]],
   ];
   return directives.map(([name, values]) => `${name} ${values.join(" ")}`).join("; ");
 }
@@ -113,16 +101,14 @@ export type SecurityHeaderOptions = {
 };
 
 export function securityHeaders(opts: SecurityHeaderOptions): Record<string, string> {
-  const embeddable = isEmbeddableHost(opts.host);
   const headers: Record<string, string> = {
     "Strict-Transport-Security": HSTS_VALUE,
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": PERMISSIONS_POLICY,
+    // frame-ancestors supersedes X-Frame-Options; XFO covers older browsers.
+    "X-Frame-Options": "DENY",
   };
-  // frame-ancestors supersedes X-Frame-Options; XFO covers older browsers.
-  // There is no XFO value for "these origins", so the preview omits it.
-  if (!embeddable) headers["X-Frame-Options"] = "DENY";
-  if (!opts.dev) headers["Content-Security-Policy"] = buildCsp({ nonce: opts.nonce, embeddable });
+  if (!opts.dev) headers["Content-Security-Policy"] = buildCsp({ nonce: opts.nonce });
   return headers;
 }
