@@ -334,7 +334,7 @@ Engine is the Rust node; this app speaks the same HTTP contract.
 ||| Min fee | ${MIN_FEE} atoms (${MIN_FEE / ATOM} KVNC) ||
 ||| Fees | 3/4 burned, 1/4 to miner (mainnet & testnet); 100% burned on devnet ||
 ||| Consensus | Hybrid PoW + GHOSTDAG (target block 4 s, GHOSTDAG K = 5, KovanicaHash PoW). There is no stake in consensus. ||
-||| Live testnet node | tag v1.0.1-node (commit 9bb2dc1be502a1fe9239fe1f43d74aa4ffff2d33) on kovanica-testnet (chain ID 2, tag ${TESTNET_NETWORK_TAG}) ||
+||| Live testnet node | tag v1.0.2-node (commit fc78fee98bc330bc94793bbed709c0e61094c03f) on kovanica-testnet (chain ID 2, tag ${TESTNET_NETWORK_TAG}) ||
 ||| Mainnet launch | 1.1.2027 (kovanica-mainnet, chain ID 1, tag ${MAINNET_NETWORK_TAG}) ||
 ||| Faucet | testnet faucet on /faucet. Fixed dispense. Unset KOVANICA_FAUCET_URL reports unavailable. ||
 ||| Atom | 1 KVNC = 10^9 atoms ||
@@ -465,6 +465,6 @@ the seed has served its blocks).
 GET /download/kovanica-node-linux-x64
 GET /download/kovanica-node-linux-arm64
 GET /download/install.sh
-  Node binaries and install.sh for BetterCallDzuks/kovanica-l1 (main install.sh + GitHub Releases tag v1.0.1-node, commit 9bb2dc1be502a1fe9239fe1f43d74aa4ffff2d33).
+  Node binaries and install.sh for BetterCallDzuks/kovanica-l1 (main install.sh + GitHub Releases tag v1.0.2-node, commit fc78fee98bc330bc94793bbed709c0e61094c03f).
 `;
 }

@@ -39,7 +39,7 @@
 | `https://seed2.kovanica.online/` | `curl (6)` DNS NXDOMAIN | Secondary Seed | `MISSING_TARGET` | Referenced only in test fixtures; **Out-of-Scope (DNS/TLS)**. |
 | `https://relay1.kovanica.online/`, `relay2.kovanica.online` | `curl (6)` DNS NXDOMAIN | Relay Placeholders | `PLACEHOLDER` | `FIXED_IN_M1A` (`.org` → `.online`): `ledger/engine.ts:73-74` normalized from `.kovanica.org` to `.kovanica.online` (`dry-run.ts` already `.online`). |
 | `https://indexer.kovanica.online/` | `curl (6)` DNS NXDOMAIN | Optional Indexer URL | `PLACEHOLDER` | **M2**: Clarify optional placeholder in `kovanica-apps/wallet-web`. |
-| `https://kovanica.online/download/install.sh` | `302` → `200` (`BetterCallDzuks/v1.0.1-node`) | Download Redirect | `OK` | `src/routes/download/$.ts` redirects `install.sh` to `https://raw.githubusercontent.com/BetterCallDzuks/kovanica-l1/main/node/scripts/install.sh` and binary/genesis/checksum paths directly to the published `v1.0.1-node` GitHub Release assets (`kovanica-l1` PR #67 published `v1.0.1-node`). |
+| `https://kovanica.online/download/install.sh` | `302` → `200` (`BetterCallDzuks/v1.0.2-node`) | Download Redirect | `OK` | `src/routes/download/$.ts` redirects `install.sh` to `https://raw.githubusercontent.com/BetterCallDzuks/kovanica-l1/main/node/scripts/install.sh` and binary/genesis/checksum paths directly to the published `v1.0.2-node` GitHub Release assets (`kovanica-l1` PR #70 published `v1.0.2-node`). |
 | `https://testnet.kovanica.online/download/install.sh` | Static nginx file (`200`) bypassing Nitro | Static Edge File | `INCONSISTENT` | **Out-of-Scope (DNS/TLS)**: Static VPS nginx file; Nitro `/download/$` fixed in M1-A. |
 | `https://kovanica.online/sitemap.xml` | `404` | Sitemap | `MISSING_TARGET` | **Out-of-Scope (Ops/SEO)**. |
 | `https://kovanica.online/robots.txt` | `200` | Robots | `OK` | Served at edge. |
@@ -53,7 +53,7 @@
 |---|---|---|---|
 | `https://github.com/KovanicaDAG` | `landing-chrome.tsx:38,84`, `cta-row.tsx:10`, `about.ts:25` | `BROKEN` (`404`) | `FIXED_IN_M1A`: Updated to `SURFACE.github` / `https://github.com/BetterCallDzuks`. |
 | `KovanicaDAG/kovanica-l1` prose & spec | `docs-view.tsx:326`, `networkConstants.ts:468`, `api/spec.ts:164` | `INCONSISTENT` | `FIXED_IN_M1A`: Updated to `BetterCallDzuks/kovanica-l1` and accurate `/download/install.sh` + Releases wording. |
-| `/download/$` (`v1.0.1-node` release assets) | `routes/download/$.ts:5-19` | `BROKEN` (`404`) | `OK`: `install.sh` → `BetterCallDzuks/kovanica-l1/main/node/scripts/install.sh`; Linux x64/arm64, genesis bundle & `SHA256SUMS` → `BetterCallDzuks/kovanica-l1/releases/download/v1.0.1-node/*`. |
+| `/download/$` (`v1.0.2-node` release assets) | `routes/download/$.ts:5-19` | `BROKEN` (`404`) | `OK`: `install.sh` → `BetterCallDzuks/kovanica-l1/main/node/scripts/install.sh`; Linux x64/arm64, genesis bundle & `SHA256SUMS` → `BetterCallDzuks/kovanica-l1/releases/download/v1.0.2-node/*`. |
 | `GET /api/download/install.sh` | `networkConstants.ts:381`, `api/spec.ts:76` | `MISSING_TARGET` | `FIXED_IN_M1A`: Fixed to `GET /download/install.sh`. |
 | `https://x.com/KovanicaDAG`, `https://x.com/BetterCallDzuks` | `landing-chrome.tsx:68,76`, `about.ts:35,36`, `mainnet-launching.tsx:78,81` | `OK` | Preserved (`HTTP 200`). |
 | `seed1.kovanica.online:8000` | `public-config.ts:12`, `docs-view.tsx:333`, `api/spec.ts:150`, `network-view.tsx:213`, `roadmap-view.tsx:194` | `OK` | Preserved (TCP P2P seed). |
