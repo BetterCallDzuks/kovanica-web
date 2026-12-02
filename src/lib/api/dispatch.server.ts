@@ -867,11 +867,7 @@ export async function dispatchApi(req: Request): Promise<Response> {
 
   if (name === "inquiries") {
     if (method !== "POST") return text("method not allowed", 405);
-    const clientKey =
-      req.headers.get("cf-connecting-ip") ??
-      clientIpFromHeaders(req.headers) ??
-      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-      "local";
+    const clientKey = clientIpFromHeaders(req.headers) ?? "local";
     const result = await handleInquirySubmission(req, clientKey);
     return json(result.body, result.status);
   }
@@ -898,11 +894,7 @@ export async function dispatchApi(req: Request): Promise<Response> {
 
   // Enforce per-tier API key rate limiting on metered RPC/API routes with
   // graceful public fallback for unauthenticated explorer/wallet calls.
-  const clientIp =
-    req.headers.get("cf-connecting-ip") ??
-    clientIpFromHeaders(req.headers) ??
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "local";
+  const clientIp = clientIpFromHeaders(req.headers) ?? "local";
   const rateLimit = await checkApiRateLimit(req, clientIp);
   if (!rateLimit.allowed) {
     return withExtraHeaders(

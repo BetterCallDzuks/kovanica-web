@@ -9,7 +9,9 @@ import assert from "node:assert/strict";
 import {
   clientIpFromHeaders,
   parseIpLiteral,
+  trustCloudflareHeaders,
   trustProxyHeaders,
+  TRUST_CLOUDFLARE_HEADERS_ENV,
   TRUST_PROXY_HEADERS_ENV,
 } from "../src/lib/api/client-ip.server";
 import {
@@ -105,6 +107,29 @@ test("proxy headers are ignored when the deployment opts out", () => {
   withEnv({ [TRUST_PROXY_HEADERS_ENV]: "" }, () => {
     assert.equal(trustProxyHeaders(), true);
     assert.equal(clientIpFromHeaders(headers), CLIENT_IP);
+  });
+});
+
+test("CF-Connecting-IP is ignored unless KOVANICA_TRUST_CLOUDFLARE_HEADERS is opted in", () => {
+  const spoofed = new Headers({
+    "cf-connecting-ip": "203.0.113.77",
+    "x-real-ip": CLIENT_IP,
+  });
+  withEnv({ [TRUST_CLOUDFLARE_HEADERS_ENV]: undefined }, () => {
+    assert.equal(trustCloudflareHeaders(), false);
+    assert.equal(clientIpFromHeaders(spoofed), CLIENT_IP);
+  });
+  withEnv({ [TRUST_CLOUDFLARE_HEADERS_ENV]: "1" }, () => {
+    assert.equal(trustCloudflareHeaders(), true);
+    assert.equal(clientIpFromHeaders(spoofed), "203.0.113.77");
+    // Invalid CF-Connecting-IP literal still falls back to X-Real-IP
+    assert.equal(
+      clientIpFromHeaders(new Headers({ "cf-connecting-ip": "not-an-ip", "x-real-ip": CLIENT_IP })),
+      CLIENT_IP,
+    );
+  });
+  withEnv({ [TRUST_PROXY_HEADERS_ENV]: "0", [TRUST_CLOUDFLARE_HEADERS_ENV]: "1" }, () => {
+    assert.equal(clientIpFromHeaders(spoofed), null);
   });
 });
 
