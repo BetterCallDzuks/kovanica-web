@@ -2,12 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 
 // /download/* redirects to the live kovanica-testnet artifacts on BetterCallDzuks/kovanica-l1.
 // install.sh lives on main; node binaries, genesis bundle, and SHA256SUMS point to
-// the published v1.0.1-node GitHub Release assets.
+// the published v1.0.2-node GitHub Release assets.
 // Redirects (302) keep binary traffic off the Nitro server.
 
 const RAW_MAIN = "https://raw.githubusercontent.com/BetterCallDzuks/kovanica-l1/main";
 const NODE_RELEASE_BASE =
-  "https://github.com/BetterCallDzuks/kovanica-l1/releases/download/v1.0.1-node";
+  "https://github.com/BetterCallDzuks/kovanica-l1/releases/download/v1.0.2-node";
 
 const DOWNLOADS: Record<string, string> = {
   "install.sh": `${RAW_MAIN}/node/scripts/install.sh`,

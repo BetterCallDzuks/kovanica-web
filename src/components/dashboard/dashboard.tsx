@@ -338,7 +338,7 @@ export function Dashboard() {
       )}
 
       <p className="text-center font-mono text-[11px] text-subtle">
-        {NETWORK_ID} · chain ID 2 · {TOKEN} · Hybrid PoW + GHOSTDAG · no stake · 4s target · k=5 · v1.0.1-node (9bb2dc1) · mainnet 1.1.2027
+        {NETWORK_ID} · chain ID 2 · {TOKEN} · Hybrid PoW + GHOSTDAG · no stake · 4s target · k=5 · v1.0.2-node (fc78fee) · mainnet 1.1.2027
       </p>
     </div>
   );
@@ -379,7 +379,7 @@ function MainnetPlaceholder() {
         <ul className="mx-auto mt-6 flex max-w-xl flex-wrap items-center justify-center gap-2 font-mono text-[10px] tracking-wide text-muted uppercase">
           <li className="rounded-md border border-border px-2 py-1">Hybrid PoW + GHOSTDAG</li>
           <li className="rounded-md border border-border px-2 py-1">No stake in consensus</li>
-          <li className="rounded-md border border-border px-2 py-1">Testnet node v1.0.1-node (9bb2dc1)</li>
+          <li className="rounded-md border border-border px-2 py-1">Testnet node v1.0.2-node (fc78fee)</li>
           <li className="rounded-md border border-border px-2 py-1">KovanicaHash PoW</li>
           <li className="rounded-md border border-border px-2 py-1">GHOSTDAG k=5</li>
           <li className="rounded-md border border-border px-2 py-1">4s target interval</li>

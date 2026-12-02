@@ -93,7 +93,7 @@ test("/download/$ redirects install.sh and node archives to BetterCallDzuks/kova
   );
 
   const releaseBase =
-    "https://github.com/BetterCallDzuks/kovanica-l1/releases/download/v1.0.1-node";
+    "https://github.com/BetterCallDzuks/kovanica-l1/releases/download/v1.0.2-node";
   const expectedAssets: Record<string, string> = {
     "kovanica-node-linux-x64": `${releaseBase}/kovanica-node-x86_64-linux.tar.gz`,
     "kovanica-node-linux-arm64": `${releaseBase}/kovanica-node-aarch64-linux.tar.gz`,

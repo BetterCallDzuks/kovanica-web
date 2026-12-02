@@ -84,14 +84,14 @@ export const Route = createRootRoute({
                 ? "Kovanica Dashboard"
                 : "kovanica-testnet (chain ID 2)";
     const description = isLanding
-      ? "Kovanica Protocol — a BlockDAG Layer-1 with Hybrid PoW + GHOSTDAG consensus and no stake. kovanica-testnet (chain ID 2) live on node tag v1.0.1-node (9bb2dc1). Mainnet launch 1.1.2027."
+      ? "Kovanica Protocol — a BlockDAG Layer-1 with Hybrid PoW + GHOSTDAG consensus and no stake. kovanica-testnet (chain ID 2) live on node tag v1.0.2-node (fc78fee). Mainnet launch 1.1.2027."
       : isMainnet
-        ? "kovanica-mainnet (chain ID 1) — Hybrid PoW + GHOSTDAG, no stake, public launch 1.1.2027. Live testnet is chain ID 2 on node tag v1.0.1-node (9bb2dc1)."
+        ? "kovanica-mainnet (chain ID 1) — Hybrid PoW + GHOSTDAG, no stake, public launch 1.1.2027. Live testnet is chain ID 2 on node tag v1.0.2-node (fc78fee)."
         : role === "playground"
-          ? "Kovanica Playground — interactive onboarding, live API console, and code snippets for kovanica-testnet (chain ID 2). Hybrid PoW + GHOSTDAG, no stake. Node tag v1.0.1-node (9bb2dc1). Mainnet launch 1.1.2027."
+          ? "Kovanica Playground — interactive onboarding, live API console, and code snippets for kovanica-testnet (chain ID 2). Hybrid PoW + GHOSTDAG, no stake. Node tag v1.0.2-node (fc78fee). Mainnet launch 1.1.2027."
           : role === "dash"
-            ? "Kovanica network dashboard — kovanica-testnet (chain ID 2), Hybrid PoW + GHOSTDAG, no stake, node tag v1.0.1-node (9bb2dc1). Mainnet launch 1.1.2027."
-            : "kovanica-testnet (chain ID 2) — Hybrid PoW + GHOSTDAG, no stake. Live node tag v1.0.1-node (9bb2dc1). Mainnet launch 1.1.2027.";
+            ? "Kovanica network dashboard — kovanica-testnet (chain ID 2), Hybrid PoW + GHOSTDAG, no stake, node tag v1.0.2-node (fc78fee). Mainnet launch 1.1.2027."
+            : "kovanica-testnet (chain ID 2) — Hybrid PoW + GHOSTDAG, no stake. Live node tag v1.0.2-node (fc78fee). Mainnet launch 1.1.2027.";
     return {
       meta: [
         { charSet: "utf-8" },
