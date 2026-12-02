@@ -1,7 +1,5 @@
 import { createRootRoute, HeadContent, Outlet, Scripts, redirect } from "@tanstack/react-router";
 import { Toaster } from "sonner";
-import { AuthProvider } from "@/lib/auth/provider";
-import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { getHost, hostRoleFromHost, networkFromHost } from "@/lib/host";
 import { getMaintenanceBanner } from "@/lib/maintenance-loader";
 import { MaintenanceBanner } from "@/components/layout/maintenance-banner";
@@ -128,18 +126,15 @@ function RootShell() {
         <HeadContent />
       </head>
       <body className="bg-bg text-fg">
-        <PreviewHostBridge />
-        <AuthProvider>
-          <MaintenanceBanner config={maintenance} />
-          {isMainnet ? <MainnetLaunching /> : <Outlet />}
-          <Toaster
-            theme="dark"
-            position="top-center"
-            toastOptions={{
-              className: "font-[family-name:var(--font-sans)]",
-            }}
-          />
-        </AuthProvider>
+        <MaintenanceBanner config={maintenance} />
+        {isMainnet ? <MainnetLaunching /> : <Outlet />}
+        <Toaster
+          theme="dark"
+          position="top-center"
+          toastOptions={{
+            className: "font-[family-name:var(--font-sans)]",
+          }}
+        />
         <Scripts />
       </body>
     </html>
