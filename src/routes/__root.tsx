@@ -3,6 +3,8 @@ import { Toaster } from "sonner";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { getHost, hostRoleFromHost, networkFromHost } from "@/lib/host";
+import { getMaintenanceBanner } from "@/lib/maintenance-loader";
+import { MaintenanceBanner } from "@/components/layout/maintenance-banner";
 import { dagFaviconHref } from "@/components/brand/dag-favicon";
 import { MainnetLaunching } from "@/components/landing/mainnet-launching";
 import "../styles.css";
@@ -54,7 +56,14 @@ export const Route = createRootRoute({
       }
     }
 
-    return { host, role };
+    let maintenance = null;
+    try {
+      maintenance = await getMaintenanceBanner();
+    } catch {
+      /* keep banner hidden if env probe fails */
+    }
+
+    return { host, role, maintenance };
   },
   head: ({ loaderData }) => {
     const host = loaderData?.host ?? "";
@@ -111,7 +120,7 @@ export const Route = createRootRoute({
 });
 
 function RootShell() {
-  const { host, role } = Route.useLoaderData();
+  const { host, role, maintenance } = Route.useLoaderData();
   const isMainnet = role === "mainnet" || networkFromHost(host) === "mainnet";
   return (
     <html lang="en" className="dark antialiased" suppressHydrationWarning>
@@ -121,6 +130,7 @@ function RootShell() {
       <body className="bg-bg text-fg">
         <PreviewHostBridge />
         <AuthProvider>
+          <MaintenanceBanner config={maintenance} />
           {isMainnet ? <MainnetLaunching /> : <Outlet />}
           <Toaster
             theme="dark"

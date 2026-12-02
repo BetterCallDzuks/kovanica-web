@@ -224,8 +224,7 @@ export function NetworkView() {
               ))}
             </ul>
             <p className="mt-3 text-[11px] leading-relaxed text-subtle">
-              Only the peers seed1 reports are shown. seed1 does not report other seed nodes or an
-              observer, so none are rendered.
+              Only the peers reported by the active RPC node are shown.
             </p>
           </section>
 

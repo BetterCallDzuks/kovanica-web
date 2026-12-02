@@ -302,7 +302,7 @@ export function DocsView() {
             />
             <Fact k="Min fee" v={`${MIN_FEE.toLocaleString()} atoms (${MIN_FEE / ATOM} KVNC)`} />
             <Fact k="Consensus" v="Hybrid PoW + GHOSTDAG (k = 5)" />
-            <Fact k="P2P" v="TCP :8000 · seed1" />
+            <Fact k="P2P" v="TCP :8000 · testnet.kovanica.online" />
           </dl>
         </section>
 

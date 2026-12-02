@@ -301,7 +301,7 @@ export function GlobalSearch({
                   </li>
                   <li className="flex items-center gap-1.5">
                     <span className="text-fg font-semibold">• Tokens:</span>
-                    <span className="text-subtle">KVNC, KUNA, INK, COPPER, PAPER</span>
+                    <span className="text-subtle">KVNC, INK, COPPER, PAPER</span>
                   </li>
                 </ul>
               </div>

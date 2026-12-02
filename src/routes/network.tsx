@@ -34,7 +34,7 @@ function ecosystemServicesFor(source: ApiSource): readonly ServiceReadinessInput
     ];
   }
   return [
-    { name: "Testnet RPC (seed1)", status: "operational", detail: "Chain 2" },
+    { name: "Testnet RPC", status: "operational", detail: "Chain 2" },
     { name: "BlockDAG Explorer", status: "operational", detail: "Live" },
     { name: "Testnet Faucet", status: "operational", detail: "PRO-21" },
   ];
