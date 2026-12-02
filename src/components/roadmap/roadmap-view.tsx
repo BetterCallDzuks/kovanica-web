@@ -191,7 +191,7 @@ const NEXT: Item[] = [
     title: "Canonical kovanica-testnet (Chain ID 2) Live Operation",
     status: "done",
     blurb:
-      "Live operation of canonical hybrid PoW + GHOSTDAG testnet (network tag 2-24cdb5fadd98b207). Active 3-node cluster + observer + faucet on seed1.kovanica.online with non-compounding DAA.",
+      "Live operation of canonical hybrid PoW + GHOSTDAG testnet (network tag 2-24cdb5fadd98b207). Multi-seed bootstrap via testnet.kovanica.online:8000 with non-compounding DAA and v0.3.0-node release artifacts.",
     note: "Over 4,700 committed rounds with 100% healthy consensus.",
   },
   {
