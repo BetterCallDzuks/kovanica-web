@@ -92,19 +92,22 @@ test("/download/$ redirects install.sh and node archives to BetterCallDzuks/kova
     "https://raw.githubusercontent.com/BetterCallDzuks/kovanica-l1/main/node/scripts/install.sh",
   );
 
-  for (const name of [
-    "kovanica-node-linux-x64",
-    "kovanica-node-linux-arm64",
-    "kovanica-chain2-genesis.tar.gz",
-  ]) {
+  const releaseBase =
+    "https://github.com/BetterCallDzuks/kovanica-l1/releases/download/v0.3.0-node";
+  const expectedAssets: Record<string, string> = {
+    "kovanica-node-linux-x64": `${releaseBase}/kovanica-node-x86_64-linux.tar.gz`,
+    "kovanica-node-linux-arm64": `${releaseBase}/kovanica-node-aarch64-linux.tar.gz`,
+    "kovanica-chain2-genesis.tar.gz": `${releaseBase}/kovanica-testnet-genesis.tar.gz`,
+    "kovanica-testnet-genesis.tar.gz": `${releaseBase}/kovanica-testnet-genesis.tar.gz`,
+    SHA256SUMS: `${releaseBase}/SHA256SUMS`,
+  };
+
+  for (const [name, expectedLocation] of Object.entries(expectedAssets)) {
     const res = await getHandler({
       request: new Request(`https://kovanica.online/download/${name}`),
     });
     assert.equal(res.status, 302);
-    assert.equal(
-      res.headers.get("location"),
-      "https://github.com/BetterCallDzuks/kovanica-l1/releases",
-    );
+    assert.equal(res.headers.get("location"), expectedLocation);
   }
 
   const missingRes = await getHandler({
