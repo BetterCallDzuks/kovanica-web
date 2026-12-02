@@ -318,7 +318,7 @@ export function localP2p(): { path: string; listen: string; peers: string[]; boo
     path: "tcp",
     listen: "local",
     peers: [],
-    bootstrap: "seed1.kovanica.online:8000",
+    bootstrap: "testnet.kovanica.online:8000",
   };
 }
 
@@ -584,7 +584,7 @@ const LOCAL_NAME_ENTRIES: Record<
   kovanica: {
     ownerByte: 0x22,
     pubkeyByte: 0xb2,
-    relays: ["https://seed1.kovanica.online"],
+    relays: ["https://relay1.kovanica.online"],
   },
 };
 

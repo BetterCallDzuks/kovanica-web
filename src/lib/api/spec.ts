@@ -30,7 +30,7 @@ Engine is the Rust node; this app speaks the same HTTP contract.
 || Min fee | ${MIN_FEE} atoms (${MIN_FEE / ATOM} KVNC) |
 || Fees | 3/4 burned, 1/4 to miner (mainnet & testnet); 100% burned on devnet |
 || Consensus | Hybrid PoW + GHOSTDAG (target block 4 s, GHOSTDAG K = 5, KovanicaHash PoW). There is no stake in consensus. |
-|| Live testnet node | tag v0.3.0-node (commit e3fce499afe6637b2a594b60306aef6312ef4bbf); seed1 live at 9758ffe0 (#259 LWMA DAA) on kovanica-testnet (chain ID 2, tag 2-24cdb5fadd98b207) |
+|| Live testnet node | tag v0.3.0-node (commit 04d89840d28f4b7b8ebd44d4bb3ab36d2ca4747d) on kovanica-testnet (chain ID 2, tag 2-24cdb5fadd98b207) |
 || Mainnet launch | 1.1.2027 (kovanica-mainnet, chain ID 1, tag 1-f35df34c92001436) |
 || Faucet | testnet faucet on /faucet. Fixed dispense. Unset KOVANICA_FAUCET_URL reports unavailable. |
 || Atom | 1 KVNC = 10^9 atoms |
@@ -147,12 +147,12 @@ Live CORS is closed — this app proxies it server-side.
   KOVANICA_MINE=0 KOVANICA_FAUCET=0 KOVANICA_ALLOW_RESET=0 \\
   KOVANICA_OPERATOR=0 \\
   KOVANICA_LISTEN=0.0.0.0:8000 \\
-  KOVANICA_PEERS=seed1.kovanica.online:8000 \\
+  KOVANICA_PEERS=testnet.kovanica.online:8000 \\
   ./target/release/kovanica-node explorer 127.0.0.1:8080
 
 TCP :8000 is the P2P swarm path. Do not set peers to explorer.kovanica.online:8000
 — that name is Cloudflare-proxied and never reaches the seed. Use DNS-only
-records (seed1.kovanica.online:8000).
+records (testnet.kovanica.online:8000).
 After sync, GET /api/head on the clone matches the genesis (and tip, once
 the seed has served its blocks).
 
@@ -161,5 +161,5 @@ the seed has served its blocks).
 GET /download/kovanica-node-linux-x64
 GET /download/kovanica-node-linux-arm64
 GET /download/install.sh
-  Node binaries and install.sh for BetterCallDzuks/kovanica-l1 (main install.sh + GitHub Releases; reference tag v0.3.0-node, commit e3fce499afe6637b2a594b60306aef6312ef4bbf).
+  Node binaries and install.sh for BetterCallDzuks/kovanica-l1 (main install.sh + GitHub Releases tag v0.3.0-node, commit 04d89840d28f4b7b8ebd44d4bb3ab36d2ca4747d).
 `;
