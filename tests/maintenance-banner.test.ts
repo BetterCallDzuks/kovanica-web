@@ -4,7 +4,7 @@ import {
   parseMaintenanceBanner,
   parseMaintenanceSeverity,
   sanitizeMaintenanceUrl,
-} from "../src/lib/maintenance.ts";
+} from "../src/lib/maintenance";
 
 test("parseMaintenanceBanner returns null when unset or whitespace", () => {
   assert.equal(parseMaintenanceBanner({}), null);
