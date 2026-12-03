@@ -39,7 +39,7 @@ test("parseNumericRpcResult and parseChainIdFromNetworkTag handle numbers, hex, 
   assert.equal(parseNumericRpcResult("0x1e240"), 123456);
   assert.equal(parseNumericRpcResult(null), null);
   assert.equal(parseNumericRpcResult("not-a-number"), null);
-  assert.equal(parseChainIdFromNetworkTag("2-24cdb5fadd98b207"), 2);
+  assert.equal(parseChainIdFromNetworkTag("2-cacc3b6fc60b798b"), 2);
   assert.equal(parseChainIdFromNetworkTag("1-abcdef"), 1);
   assert.equal(parseChainIdFromNetworkTag("invalid"), null);
 });
@@ -61,7 +61,7 @@ test("probeRpc falls back to kovanica_syncStatus.networkTag when kovanica_chainI
         return makeJsonResponse({
           jsonrpc: "2.0",
           id: req.id,
-          result: { networkTag: "2-24cdb5fadd98b207", committedHeight: 137543 },
+          result: { networkTag: "2-cacc3b6fc60b798b", committedHeight: 137543 },
         });
       }
       if (req.method === "kovanica_blockNumber") {
@@ -74,7 +74,7 @@ test("probeRpc falls back to kovanica_syncStatus.networkTag when kovanica_chainI
   assert.equal(res.status, "ok");
   assert.equal(res.chainId, 2);
   assert.equal(res.chainIdMethod, "kovanica_syncStatus");
-  assert.equal(res.networkTag, "2-24cdb5fadd98b207");
+  assert.equal(res.networkTag, "2-cacc3b6fc60b798b");
   assert.equal(res.blockNumber, 137543);
 });
 

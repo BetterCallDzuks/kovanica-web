@@ -88,7 +88,7 @@ export function parseNumericRpcResult(value) {
   return null;
 }
 
-/** Extract numeric chainId from a Kovanica `networkTag` (e.g. `"2-24cdb5fadd98b207"` -> `2`). */
+/** Extract numeric chainId from a Kovanica `networkTag` (e.g. `"2-cacc3b6fc60b798b"` -> `2`). */
 export function parseChainIdFromNetworkTag(networkTag) {
   if (typeof networkTag !== "string") return null;
   const match = /^(\d+)-/.exec(networkTag.trim());

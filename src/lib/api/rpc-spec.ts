@@ -38,8 +38,8 @@ export const RPC_IDENTITY_HEADERS: readonly RpcIdentityHeader[] = [
   {
     name: "X-Kovanica-Network-Tag",
     description:
-      "Canonical network tag (1-f35df34c92001436 for Chain 1, 2-24cdb5fadd98b207 for Chain 2).",
-    example: "2-24cdb5fadd98b207",
+      "Canonical network tag (1-9b919beb41437b4e for Chain 1, 2-cacc3b6fc60b798b for Chain 2).",
+    example: "2-cacc3b6fc60b798b",
   },
   {
     name: "X-Kovanica-Rpc-Version",

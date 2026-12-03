@@ -21,7 +21,7 @@ test("RPC_IDENTITY_HEADERS exposes canonical Kovanica RPC identity headers", () 
   }
 
   const tagHeader = RPC_IDENTITY_HEADERS.find((h) => h.name === "X-Kovanica-Network-Tag");
-  assert.equal(tagHeader?.example, "2-24cdb5fadd98b207");
+  assert.equal(tagHeader?.example, "2-cacc3b6fc60b798b");
 });
 
 test("RPC_MEMPOOL_STATS_METHOD documents all six fee-percentile snapshot fields", () => {

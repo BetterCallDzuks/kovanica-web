@@ -1,7 +1,7 @@
 import { ADDRESS_LENGTH, decodeAddress, encodeAddress } from "../wallet/address";
 
 /** Canonical Kovanica Testnet network tag (Chain ID 2). */
-export const FAUCET_CANONICAL_NETWORK_TAG = "2-24cdb5fadd98b207";
+export const FAUCET_CANONICAL_NETWORK_TAG = "2-cacc3b6fc60b798b";
 
 /** Canonical Kovanica Testnet chain ID. */
 export const FAUCET_CHAIN_ID = 2;
@@ -51,7 +51,7 @@ function invalidVerdict(reason: string, format: FaucetAddressFormat = "invalid")
 }
 
 /**
- * Pure pre-flight validator for Testnet faucet recipients (Chain 2 · `2-24cdb5fadd98b207`).
+ * Pure pre-flight validator for Testnet faucet recipients (Chain 2 · `2-cacc3b6fc60b798b`).
  *
  * - Accepts canonical 64-character PRO-21 addresses (`kvnc...dag` and `tknc...dag`) with valid
  *   29-bit BLAKE3 checksums.

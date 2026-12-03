@@ -9,12 +9,12 @@ import {
 test("CANONICAL_NETWORK_IDENTITIES exports frozen Mainnet (Chain 1) and Testnet (Chain 2) tags", () => {
   assert.deepEqual(CANONICAL_NETWORK_IDENTITIES.mainnet, {
     chainId: 1,
-    networkTag: "1-f35df34c92001436",
+    networkTag: "1-9b919beb41437b4e",
     label: "Mainnet (Chain 1)",
   });
   assert.deepEqual(CANONICAL_NETWORK_IDENTITIES.testnet, {
     chainId: 2,
-    networkTag: "2-24cdb5fadd98b207",
+    networkTag: "2-cacc3b6fc60b798b",
     label: "Testnet (Chain 2)",
   });
   assert.deepEqual(FROZEN_CONSENSUS_CONSTANTS, {

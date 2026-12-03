@@ -4,7 +4,7 @@ Public web application, BlockDAG Explorer, Wallet, AMM DEX, KVP-106 RWA Portal, 
 
 > [!IMPORTANT]
 > **Live Network Boundaries & Visual DNA:**
-> - **Canonical Networks:** Mainnet (Chain ID `1`, frozen tag `1-f35df34c92001436`, launching `1.1.2027`, read-only pre-launch) and live Testnet (Chain ID `2`, frozen tag `2-24cdb5fadd98b207`, Hybrid PoW + GHOSTDAG `K=5`, `4s` target block time, `KovanicaHash`, zero stake on consensus).
+> - **Canonical Networks:** Mainnet (Chain ID `1`, frozen tag `1-9b919beb41437b4e`, launching `1.1.2027`, read-only pre-launch) and live Testnet (Chain ID `2`, frozen tag `2-cacc3b6fc60b798b`, Hybrid PoW + GHOSTDAG `K=5`, `4s` target block time, `KovanicaHash`, zero stake on consensus).
 > - **Brand Tokens (`src/styles.css`):** Ink (`--color-bg` `#09090b`), Surface (`#121214` / `#1a1a1e`), Paper (`--color-fg` `#f2f1ee`), Kovanica Gold (`--color-gold` `#F2A900`), Teal (`#2fbaa4`), Blue (`#8aa0b4`), and `Fraunces` / `IBM Plex Sans` / `IBM Plex Mono`.
 > - **Zero Committed Secrets & Zero Tracking Cookies:** Runtime configuration is injected exclusively via environment variables (`KOVANICA_*`, `VITE_*`); never commit hosts, IPs, ports, keys, or `.env` files. Zero third-party ad scripts or tracking cookies.
 
@@ -72,8 +72,8 @@ Full domain, subdomain, route, and API inventory: **[`docs/domain-and-link-map.m
 
 | Network | Chain ID | Canonical Network Tag | Address Policy | Live Status |
 | :--- | :---: | :--- | :--- | :--- |
-| **Mainnet** | `1` | `1-f35df34c92001436` | Strict PRO-21 (`kvnc…dag`) | Pre-launch (`1.1.2027`, read-only) |
-| **Testnet** | `2` | `2-24cdb5fadd98b207` | Strict PRO-21 (`kvnc…dag` / `tknc…dag`) | **Live** (`https://rpc-testnet.kovanica.online/rpc`) |
+| **Mainnet** | `1` | `1-9b919beb41437b4e` | Strict PRO-21 (`kvnc…dag`) | Pre-launch (`1.1.2027`, read-only) |
+| **Testnet** | `2` | `2-cacc3b6fc60b798b` | Strict PRO-21 (`kvnc…dag` / `tknc…dag`) | **Live** (`https://rpc-testnet.kovanica.online/rpc`) |
 | **Devnet** | `3` | Ephemeral `3-<16 hex>` | PRO-21 + legacy 64-hex | Local development only |
 
 ---

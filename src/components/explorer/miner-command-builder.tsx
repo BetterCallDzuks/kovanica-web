@@ -251,8 +251,8 @@ export function MinerCommandBuilder({
                 onChange={(e) => handleNetworkChange(e.target.value as MinerNetwork)}
                 className="h-9 w-full rounded-md border border-border bg-surface/60 px-2.5 font-mono text-xs text-fg focus:border-gold focus:outline-none"
               >
-                <option value="testnet">Testnet (Chain 2 · 2-24cdb5fadd98b207)</option>
-                <option value="mainnet">Mainnet (Chain 1 · 1-f35df34c92001436)</option>
+                <option value="testnet">Testnet (Chain 2 · 2-cacc3b6fc60b798b)</option>
+                <option value="mainnet">Mainnet (Chain 1 · 1-9b919beb41437b4e)</option>
               </select>
             </div>
           </div>

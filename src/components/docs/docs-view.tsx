@@ -78,7 +78,7 @@ export function DocsView() {
       : boot !== null;
 
   const statusLines: string[] = isMainnet
-    ? ["Mainnet launch: 1.1.2027", "Network tag: 1-f35df34c92001436", "Pre-launch audit in progress", "No public node endpoint yet"]
+    ? ["Mainnet launch: 1.1.2027", "Network tag: 1-9b919beb41437b4e", "Pre-launch audit in progress", "No public node endpoint yet"]
     : loading
       ? ["Connecting to node telemetry…"]
       : boot
@@ -164,7 +164,7 @@ export function DocsView() {
           <h2 className="font-display text-2xl tracking-tight text-fg">Getting started</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">
             Kovanica is a clean, from-scratch Rust Layer-1 blockchain powered by hybrid PoW + GHOSTDAG consensus (4s target block interval, GHOSTDAG k=5) and deterministic Wasmi execution. The native currency is{" "}
-            <strong className="text-fg">KVNC</strong> (9 decimals). kovanica-testnet (chain ID 2, network tag <code>2-24cdb5fadd98b207</code>) is live on node tag v1.0.2-node (fc78fee). The testnet faucet is open at /faucet. kovanica-mainnet (chain ID 1, network tag <code>1-f35df34c92001436</code>) public launch is 1.1.2027.
+            <strong className="text-fg">KVNC</strong> (9 decimals). kovanica-testnet (chain ID 2, network tag <code>2-cacc3b6fc60b798b</code>) is live on node tag v1.0.3-node (308b765). The testnet faucet is open at /faucet. kovanica-mainnet (chain ID 1, network tag <code>1-9b919beb41437b4e</code>) public launch is 1.1.2027.
           </p>
           <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted">
             <li>
@@ -331,7 +331,7 @@ export function DocsView() {
           <h2 className="font-display text-2xl tracking-tight text-fg">Node operations</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted">
             <li>
-              Live kovanica-testnet (chain ID 2, network tag <code>2-24cdb5fadd98b207</code>) node source lives on <code>BetterCallDzuks/kovanica-l1</code> (published release <code>v1.0.2-node</code>, commit <code>fc78fee</code>), with multi-seed bootstrap on <code>testnet.kovanica.online:8000</code> and non-compounding LWMA DAA. <code>/download/install.sh</code> redirects to <code>BetterCallDzuks/kovanica-l1</code> (<code>main</code>) and the Linux node archive paths redirect directly to the <code>v1.0.2-node</code> GitHub Release assets. Official kovanica-mainnet (chain ID 1) network tag is <code>1-f35df34c92001436</code> (genesis ceremony <code>#290</code>).
+              Live kovanica-testnet (chain ID 2, network tag <code>2-cacc3b6fc60b798b</code>) node source lives on <code>BetterCallDzuks/kovanica-l1</code> (published release <code>v1.0.3-node</code>, commit <code>308b765</code>), with multi-seed bootstrap on <code>testnet.kovanica.online:8000</code> and non-compounding LWMA DAA. <code>/download/install.sh</code> redirects to <code>BetterCallDzuks/kovanica-l1</code> (<code>main</code>) and the Linux node archive paths redirect directly to the <code>v1.0.3-node</code> GitHub Release assets. Official kovanica-mainnet (chain ID 1) network tag is <code>1-9b919beb41437b4e</code> (genesis ceremony <code>#290</code>).
             </li>
             <li>Testnet RPC is available on port 8545 and proxied via <code>https://rpc-testnet.kovanica.online</code>.</li>
             <li>Transactions require an Ed25519 signature over the BLAKE3 <code>sighash</code>. All nodes verify 64-byte signatures.</li>
