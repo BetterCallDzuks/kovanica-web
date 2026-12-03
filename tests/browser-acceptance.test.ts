@@ -2141,7 +2141,7 @@ test("Section E: Explorer Node & Network Diagnostics drawer opens and copies san
       { timeout: HYDRATION_TIMEOUT },
     );
     assert.ok(
-      (await tagBadge.innerText()).includes("2-24cdb5fadd98b207"),
+      (await tagBadge.innerText()).includes("2-cacc3b6fc60b798b"),
       "Diagnostics drawer must verify canonical testnet network tag",
     );
 
@@ -2158,7 +2158,7 @@ test("Section E: Explorer Node & Network Diagnostics drawer opens and copies san
     const jsonText = await jsonPre.innerText();
     const parsed = JSON.parse(jsonText) as Record<string, unknown>;
     assert.equal(parsed.schemaVersion, 1);
-    assert.equal(parsed.networkTag, "2-24cdb5fadd98b207");
+    assert.equal(parsed.networkTag, "2-cacc3b6fc60b798b");
     assert.equal(parsed.networkTagVerified, true);
     assert.equal(parsed.committedHeight, 12450);
 
@@ -2279,7 +2279,7 @@ test("Section E: Explorer Diagnostics Drawer renders RPC latency sparkline and s
 
     const tagBadge = page.getByTestId("explorer-diagnostics-tag-badge");
     assert.ok(
-      (await tagBadge.innerText()).includes("2-24cdb5fadd98b207"),
+      (await tagBadge.innerText()).includes("2-cacc3b6fc60b798b"),
       "Canonical testnet network tag must be displayed alongside sync-lag badge",
     );
 
@@ -2458,7 +2458,7 @@ test("Section E: LiveDagDrawer renders Fee Pressure & 1.2x Buffered Fee pill wit
   }
 });
 
-test("Section E: Faucet pre-flight guard renders faucet-preflight-status and 2-24cdb5fadd98b207 with zero errors", async () => {
+test("Section E: Faucet pre-flight guard renders faucet-preflight-status and 2-cacc3b6fc60b798b with zero errors", async () => {
   const { context, page } = await setupIsolatedPage({
     viewport: { width: 1280, height: 800 },
   });
@@ -2485,8 +2485,8 @@ test("Section E: Faucet pre-flight guard renders faucet-preflight-status and 2-2
 
     const bodyText = await page.locator("body").innerText();
     assert.ok(
-      bodyText.includes("2-24cdb5fadd98b207"),
-      `Faucet route must display canonical Testnet tag 2-24cdb5fadd98b207, got: ${bodyText.slice(0, 300)}`,
+      bodyText.includes("2-cacc3b6fc60b798b"),
+      `Faucet route must display canonical Testnet tag 2-cacc3b6fc60b798b, got: ${bodyText.slice(0, 300)}`,
     );
 
     // Live check: legacy raw 64-hex is rejected by the pre-flight guard on Chain 2
@@ -2539,19 +2539,19 @@ test("Section E: Network page renders network-canonical-readiness-strip with can
   });
 
   try {
-    await gotoAndSettle(page, `${baseUrl}/network`, "1-f35df34c92001436");
+    await gotoAndSettle(page, `${baseUrl}/network`, "1-9b919beb41437b4e");
 
     const strip = page.getByTestId("network-canonical-readiness-strip");
     await strip.waitFor({ state: "visible", timeout: HYDRATION_TIMEOUT });
 
     const stripText = await strip.innerText();
     assert.ok(
-      stripText.includes("1-f35df34c92001436"),
-      `Network readiness strip must display Mainnet canonical tag 1-f35df34c92001436, got: ${stripText}`,
+      stripText.includes("1-9b919beb41437b4e"),
+      `Network readiness strip must display Mainnet canonical tag 1-9b919beb41437b4e, got: ${stripText}`,
     );
     assert.ok(
-      stripText.includes("2-24cdb5fadd98b207"),
-      `Network readiness strip must display Testnet canonical tag 2-24cdb5fadd98b207, got: ${stripText}`,
+      stripText.includes("2-cacc3b6fc60b798b"),
+      `Network readiness strip must display Testnet canonical tag 2-cacc3b6fc60b798b, got: ${stripText}`,
     );
     assert.ok(
       stripText.includes("KovanicaHash") && stripText.includes("GHOSTDAG K=5") && stripText.includes("4s"),

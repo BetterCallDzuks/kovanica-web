@@ -9,9 +9,9 @@ import {
 
 test("frozen consensus and network constants remain intact", () => {
   assert.equal(MINER_NETWORK_SPECS.mainnet.chainId, 1);
-  assert.equal(MINER_NETWORK_SPECS.mainnet.networkTag, "1-f35df34c92001436");
+  assert.equal(MINER_NETWORK_SPECS.mainnet.networkTag, "1-9b919beb41437b4e");
   assert.equal(MINER_NETWORK_SPECS.testnet.chainId, 2);
-  assert.equal(MINER_NETWORK_SPECS.testnet.networkTag, "2-24cdb5fadd98b207");
+  assert.equal(MINER_NETWORK_SPECS.testnet.networkTag, "2-cacc3b6fc60b798b");
   assert.equal(MINER_NETWORK_SPECS.devnet.chainId, 3);
 
   assert.equal(MINER_CONSENSUS_SPECS.powAlgorithm, "KovanicaHash");
@@ -39,7 +39,7 @@ test("buildKovanicaMinerCommand builds valid Stratum TLS command for testnet and
   assert.equal(testnetRes.ok, true);
   if (!testnetRes.ok) return;
   assert.equal(testnetRes.chainId, 2);
-  assert.equal(testnetRes.networkTag, "2-24cdb5fadd98b207");
+  assert.equal(testnetRes.networkTag, "2-cacc3b6fc60b798b");
   assert.equal(
     testnetRes.command,
     `kovanica mine --chain-id 2 --stratum stratum+tls://pool.kovanica.online:3333 --tls --tls-server-name pool.kovanica.online --tls-ca-cert /etc/kovanica/ca.pem --address ${EXAMPLE_PRO21_PAYOUT_ADDRESS} --worker rig-01 --threads 8`,
@@ -56,7 +56,7 @@ test("buildKovanicaMinerCommand builds valid Stratum TLS command for testnet and
   assert.equal(mainnetRes.ok, true);
   if (!mainnetRes.ok) return;
   assert.equal(mainnetRes.chainId, 1);
-  assert.equal(mainnetRes.networkTag, "1-f35df34c92001436");
+  assert.equal(mainnetRes.networkTag, "1-9b919beb41437b4e");
   assert.ok(mainnetRes.command.includes("--chain-id 1"));
   assert.ok(mainnetRes.command.includes("--stratum pool.kovanica.online:3333"));
   assert.ok(mainnetRes.command.includes("--tls"));
@@ -75,7 +75,7 @@ test("buildKovanicaMinerCommand builds valid Solo RPC command", () => {
   assert.equal(soloRes.ok, true);
   if (!soloRes.ok) return;
   assert.equal(soloRes.chainId, 2);
-  assert.equal(soloRes.networkTag, "2-24cdb5fadd98b207");
+  assert.equal(soloRes.networkTag, "2-cacc3b6fc60b798b");
   assert.equal(
     soloRes.command,
     `kovanica mine --chain-id 2 --rpc-url http://127.0.0.1:8545 --address ${EXAMPLE_PRO21_PAYOUT_ADDRESS} --threads 4`,

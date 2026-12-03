@@ -15,8 +15,8 @@ test("POOL_FROZEN_SPEC exports frozen KovanicaHash emission and Stratum TLS cons
     decayFactor: "3/4",
     feeSplit: "3/4 burn / 1/4 miner",
     tlsRequired: true,
-    mainnetTag: "1-f35df34c92001436",
-    testnetTag: "2-24cdb5fadd98b207",
+    mainnetTag: "1-9b919beb41437b4e",
+    testnetTag: "2-cacc3b6fc60b798b",
   });
 });
 
@@ -26,7 +26,7 @@ test("summarizePoolStratumConfig returns canonical mainnet Stratum summary", () 
   assert.equal(summary.network, "mainnet");
   assert.equal(summary.label, "Mainnet (Chain 1)");
   assert.equal(summary.chainId, 1);
-  assert.equal(summary.networkTag, "1-f35df34c92001436");
+  assert.equal(summary.networkTag, "1-9b919beb41437b4e");
   assert.equal(summary.protocol, "Stratum v1");
   assert.equal(summary.tlsRequired, true);
   assert.equal(summary.varDiffMode, "adaptive");
@@ -41,7 +41,7 @@ test("summarizePoolStratumConfig returns canonical testnet Stratum summary", () 
   assert.equal(summary.network, "testnet");
   assert.equal(summary.label, "Testnet (Chain 2)");
   assert.equal(summary.chainId, 2);
-  assert.equal(summary.networkTag, "2-24cdb5fadd98b207");
+  assert.equal(summary.networkTag, "2-cacc3b6fc60b798b");
   assert.equal(summary.protocol, "Stratum v1");
   assert.equal(summary.tlsRequired, true);
   assert.equal(summary.varDiffMode, "adaptive");

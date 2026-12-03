@@ -191,7 +191,7 @@ const NEXT: Item[] = [
     title: "Canonical kovanica-testnet (Chain ID 2) Live Operation",
     status: "done",
     blurb:
-      "Live operation of canonical hybrid PoW + GHOSTDAG testnet (network tag 2-24cdb5fadd98b207). Multi-seed bootstrap via testnet.kovanica.online:8000 with non-compounding DAA and v1.0.2-node release artifacts.",
+      "Live operation of canonical hybrid PoW + GHOSTDAG testnet (network tag 2-cacc3b6fc60b798b). Multi-seed bootstrap via testnet.kovanica.online:8000 with non-compounding DAA and v1.0.3-node release artifacts.",
     note: "Over 4,700 committed rounds with 100% healthy consensus.",
   },
   {
@@ -216,7 +216,7 @@ const NEXT: Item[] = [
     status: "next",
     blurb:
       "Execution of the final genesis ceremony with the 5 zero-stake bootstrap seed operators, founder premine verification (200,000 KVNC), and frozen genesis bundle sign-off.",
-    note: "Frozen mainnet network tag 1-f35df34c92001436.",
+    note: "Frozen mainnet network tag 1-9b919beb41437b4e.",
   },
   {
     id: "mainnet-readiness",

@@ -14,7 +14,7 @@ import {
 
 export const SPEC_TEXT = `# ${NETWORK_ID}
 
-BlockDAG testnet. Native token **${TOKEN}** (9 decimals). Canonical chains: kovanica-mainnet (chain ID 1, tag 1-f35df34c92001436), kovanica-testnet (chain ID 2, tag 2-24cdb5fadd98b207), kovanica-devnet (chain ID 3).
+BlockDAG testnet. Native token **${TOKEN}** (9 decimals). Canonical chains: kovanica-mainnet (chain ID 1, tag 1-9b919beb41437b4e), kovanica-testnet (chain ID 2, tag 2-cacc3b6fc60b798b), kovanica-devnet (chain ID 3).
 Engine is the Rust node; this app speaks the same HTTP contract.
 
 || | |
@@ -23,15 +23,15 @@ Engine is the Rust node; this app speaks the same HTTP contract.
 || Wallet | ${LIVE_WALLET} |
 || Map | ${LIVE_MAP} |
 || Site | ${LIVE_SITE} |
-|| Network | \`${NETWORK_ID}\` (chain ID 2, tag 2-24cdb5fadd98b207) |
+|| Network | \`${NETWORK_ID}\` (chain ID 2, tag 2-cacc3b6fc60b798b) |
 || Premine | 200,000 KVNC founder premine; 8,000,000 KVNC linear treasury; 82,000,000 KVNC mining subsidy budget; 0 KVNC genesis allocation |
 || Initial block reward | ${SUBSIDY / ATOM} KVNC / block, decays × 3/4 every ${HALVING_ERA.toLocaleString()} blocks |
 || Hard cap | ${MAX_SUPPLY / Number(ATOM.toLocaleString().replace(/,/g, ''))} KVNC (90.2M) |
 || Min fee | ${MIN_FEE} atoms (${MIN_FEE / ATOM} KVNC) |
 || Fees | 3/4 burned, 1/4 to miner (mainnet & testnet); 100% burned on devnet |
 || Consensus | Hybrid PoW + GHOSTDAG (target block 4 s, GHOSTDAG K = 5, KovanicaHash PoW). There is no stake in consensus. |
-|| Live testnet node | tag v1.0.2-node (commit fc78fee98bc330bc94793bbed709c0e61094c03f) on kovanica-testnet (chain ID 2, tag 2-24cdb5fadd98b207) |
-|| Mainnet launch | 1.1.2027 (kovanica-mainnet, chain ID 1, tag 1-f35df34c92001436) |
+|| Live testnet node | tag v1.0.3-node (commit 308b76529a3940bd6a6d8d372d83f23e6932a386) on kovanica-testnet (chain ID 2, tag 2-cacc3b6fc60b798b) |
+|| Mainnet launch | 1.1.2027 (kovanica-mainnet, chain ID 1, tag 1-9b919beb41437b4e) |
 || Faucet | testnet faucet on /faucet. Fixed dispense. Unset KOVANICA_FAUCET_URL reports unavailable. |
 || Atom | 1 KVNC = 10^9 atoms |
 || Target block time | 4.0s (target interval, not finality) |
@@ -161,5 +161,5 @@ the seed has served its blocks).
 GET /download/kovanica-node-linux-x64
 GET /download/kovanica-node-linux-arm64
 GET /download/install.sh
-  Node binaries and install.sh for BetterCallDzuks/kovanica-l1 (main install.sh + GitHub Releases tag v1.0.2-node, commit fc78fee98bc330bc94793bbed709c0e61094c03f).
+  Node binaries and install.sh for BetterCallDzuks/kovanica-l1 (main install.sh + GitHub Releases tag v1.0.3-node, commit 308b76529a3940bd6a6d8d372d83f23e6932a386).
 `;

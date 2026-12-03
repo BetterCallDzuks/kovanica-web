@@ -205,7 +205,7 @@ export function ExplorerView() {
           <p className="mt-0.5 text-xs text-muted md:text-sm">
             Native coin <strong className="text-fg">KVNC</strong> on {NETWORK_LABEL}.
             Target block interval: 4 s (not a finality guarantee) · GHOSTDAG k=5.
-            Live node tag v1.0.2-node (fc78fee). There is no stake in consensus. Mainnet launch 1.1.2027.
+            Live node tag v1.0.3-node (308b765). There is no stake in consensus. Mainnet launch 1.1.2027.
             {error ? (
               <span className={errorStatus === 503 ? "text-amber-400" : "text-danger"}>
                 {" "}
@@ -773,7 +773,7 @@ function MainnetExplorerPlaceholder() {
             </span>
           </div>
           <p className="mt-0.5 text-xs text-muted md:text-sm">
-            Native coin <strong className="text-fg">KVNC</strong> on {MAINNET_ID}. Hybrid PoW + GHOSTDAG. There is no stake in consensus. Target block interval: 4 s · GHOSTDAG K=5. Live testnet node tag v1.0.2-node (fc78fee) on chain ID 2.
+            Native coin <strong className="text-fg">KVNC</strong> on {MAINNET_ID}. Hybrid PoW + GHOSTDAG. There is no stake in consensus. Target block interval: 4 s · GHOSTDAG K=5. Live testnet node tag v1.0.3-node (308b765) on chain ID 2.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

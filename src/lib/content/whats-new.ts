@@ -26,7 +26,7 @@ export const WHATS_NEW: readonly WhatsNewItem[] = [
   {
     date: "2026-11",
     title: "Ecosystem Surfaces, Identity Headers & Pre-Flight Guards",
-    body: "Updated /faucet with a PRO-21 pre-flight guard (2-24cdb5fadd98b207), /network with canonical identities & readiness strip (1-f35df34c92001436 / 2-24cdb5fadd98b207), /pool with Stratum TLS & frozen emission specs, and /api-reference with X-Kovanica-Chain-Id, X-Kovanica-Network-Tag, X-Kovanica-Rpc-Version headers and kovanica_mempoolStats.",
+    body: "Updated /faucet with a PRO-21 pre-flight guard (2-cacc3b6fc60b798b), /network with canonical identities & readiness strip (1-9b919beb41437b4e / 2-cacc3b6fc60b798b), /pool with Stratum TLS & frozen emission specs, and /api-reference with X-Kovanica-Chain-Id, X-Kovanica-Network-Tag, X-Kovanica-Rpc-Version headers and kovanica_mempoolStats.",
     tag: "Docs",
     href: `${TESTNET}/network`,
   },
@@ -40,7 +40,7 @@ export const WHATS_NEW: readonly WhatsNewItem[] = [
   {
     date: "2026-10",
     title: "kovanica-testnet (chain ID 2) live",
-    body: "Hybrid PoW + GHOSTDAG consensus (target block 4 s, GHOSTDAG k=5, KovanicaHash PoW). There is no stake in consensus. Live node tag v1.0.2-node (fc78fee). The testnet faucet is open at /faucet. Deterministic Wasmi runtime and native KVNC. Mainnet launch 1.1.2027.",
+    body: "Hybrid PoW + GHOSTDAG consensus (target block 4 s, GHOSTDAG k=5, KovanicaHash PoW). There is no stake in consensus. Live node tag v1.0.3-node (308b765). The testnet faucet is open at /faucet. Deterministic Wasmi runtime and native KVNC. Mainnet launch 1.1.2027.",
     tag: "Protocol",
     href: `${TESTNET}/explorer`,
   },

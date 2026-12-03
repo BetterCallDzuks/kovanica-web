@@ -17,7 +17,7 @@ function makeSampleKey(fillByte: number): Uint8Array {
 }
 
 test("faucet preflight constants match canonical Kovanica Testnet Chain 2", () => {
-  assert.equal(FAUCET_CANONICAL_NETWORK_TAG, "2-24cdb5fadd98b207");
+  assert.equal(FAUCET_CANONICAL_NETWORK_TAG, "2-cacc3b6fc60b798b");
   assert.equal(FAUCET_CHAIN_ID, 2);
 });
 
@@ -65,7 +65,7 @@ test("validateFaucetRecipient rejects legacy raw 64-hex and hex variants on Chai
     assert.equal(verdict.networkTag, FAUCET_CANONICAL_NETWORK_TAG);
     assert.equal(verdict.canonicalAddress, undefined);
     assert.match(verdict.reason ?? "", /legacy raw hex/i);
-    assert.match(verdict.reason ?? "", /2-24cdb5fadd98b207/);
+    assert.match(verdict.reason ?? "", /2-cacc3b6fc60b798b/);
   }
 });
 

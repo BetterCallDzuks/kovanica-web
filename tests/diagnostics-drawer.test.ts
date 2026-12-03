@@ -79,7 +79,7 @@ test("buildExplorerDiagnosticsSnapshot verifies canonical testnet tag and metric
   assert.equal(snapshot.transport, "ws");
   assert.equal(snapshot.paused, false);
   assert.equal(snapshot.chainId, 2);
-  assert.equal(snapshot.networkTag, "2-24cdb5fadd98b207");
+  assert.equal(snapshot.networkTag, "2-cacc3b6fc60b798b");
   assert.equal(snapshot.networkTagVerified, true);
   assert.equal(snapshot.committedHeight, 12450);
   assert.equal(snapshot.blueScore, 12448);
@@ -108,7 +108,7 @@ test("buildExplorerDiagnosticsSnapshot verifies canonical mainnet tag", () => {
   });
 
   assert.equal(snapshot.chainId, 1);
-  assert.equal(snapshot.networkTag, "1-f35df34c92001436");
+  assert.equal(snapshot.networkTag, "1-9b919beb41437b4e");
   assert.equal(snapshot.networkTagVerified, true);
 });
 
@@ -133,7 +133,7 @@ test("buildExplorerDiagnosticsSnapshot marks mismatched chain or network tag as 
     state: makeSampleState({ network: "kovanica-mainnet", chain_id: 1 }),
     generatedAt: "2026-11-23T12:00:00.000Z",
   });
-  assert.equal(crossNetwork.networkTag, "1-f35df34c92001436");
+  assert.equal(crossNetwork.networkTag, "1-9b919beb41437b4e");
   assert.equal(crossNetwork.networkTagVerified, false);
 });
 

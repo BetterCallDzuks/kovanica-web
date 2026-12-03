@@ -19,9 +19,9 @@ import {
 describe("CLI Cheat-Sheet — canonical network specs & metadata", () => {
   it("defines canonical chain IDs and frozen network tags", () => {
     assert.equal(CLI_NETWORK_SPECS.mainnet.chainId, 1);
-    assert.equal(CLI_NETWORK_SPECS.mainnet.networkTag, "1-f35df34c92001436");
+    assert.equal(CLI_NETWORK_SPECS.mainnet.networkTag, "1-9b919beb41437b4e");
     assert.equal(CLI_NETWORK_SPECS.testnet.chainId, 2);
-    assert.equal(CLI_NETWORK_SPECS.testnet.networkTag, "2-24cdb5fadd98b207");
+    assert.equal(CLI_NETWORK_SPECS.testnet.networkTag, "2-cacc3b6fc60b798b");
     assert.equal(CLI_NETWORK_SPECS.devnet.chainId, 3);
     assert.equal(CLI_NETWORK_SPECS.devnet.networkTag, null);
   });
@@ -50,7 +50,7 @@ describe("CLI Cheat-Sheet — node doctor", () => {
     assert.equal(res.ok, true);
     if (!res.ok) return;
     assert.equal(res.chainId, 2);
-    assert.equal(res.networkTag, "2-24cdb5fadd98b207");
+    assert.equal(res.networkTag, "2-cacc3b6fc60b798b");
     assert.equal(
       res.command,
       "kovanica node doctor --rpc-url https://rpc-testnet.kovanica.online --expected-chain-id 2 --stratum-health-url http://127.0.0.1:9100/health --json",
