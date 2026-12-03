@@ -427,7 +427,7 @@ export function DocsView() {
             </table>
           </div>
           <p className="mt-3 text-xs leading-relaxed text-muted">
-            Legacy staking and committee RPCs (<code>kovanica_getValidators</code>, <code>kovanica_getStake</code>, <code>kovanica_getLeaderSchedule</code>) return JSON-RPC <code>-32600</code> (<code>InvalidRequest</code>) on hybrid PoW + GHOSTDAG chains 1 and 2 (<code>kovanica-mainnet</code> and <code>kovanica-testnet</code>).
+            Kovanica runs permissionless Hybrid PoW + GHOSTDAG (<code>K = 5</code>, <code>4 s</code> target block) on Mainnet (Chain 1) and Testnet (Chain 2); use <code>kovanica_getMiningInfo</code> and <code>kovanica_getDagTips</code> to inspect live PoW difficulty and DAG frontier tips.
           </p>
         </section>
 
